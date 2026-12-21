@@ -1,8 +1,4 @@
-
-
-
-
-<!DOCTYPE html>
+!DOCTYPE html>
 
 <html lang="ru">
 
@@ -10,7 +6,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -20,61 +16,39 @@
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:#080d0a;color:white;font-family:Arial;padding:18px}
 
- margin:0;padding:20px;
+header{display:flex;justify-content:space-between;align-items:center}
 
- background:#080d0a;color:white;
+h1{color:#39e879;margin:5px 0}
 
- font-family:Arial,sans-serif
+.muted{color:#91a398;font-size:13px}
 
-}
+input,select{width:100%;padding:14px;margin-top:14px;background:#142019;color:white;border:1px solid #244832;border-radius:12px}
 
-h1{color:#39e879}
+h3{margin-top:25px}
 
-.subtitle{color:#91a398}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
 
-.grid{
+.card{background:#142019;border:1px solid #244832;border-radius:15px;padding:15px;text-align:center}
 
- display:grid;
+.flag{font-size:39px}
 
- grid-template-columns:1fr 1fr;
+.code{font-size:21px;color:#39e879;font-weight:bold}
 
- gap:12px;margin-top:22px
+.name{font-size:14px;margin-top:5px}
 
-}
+.price{color:#39e879;font-weight:bold;margin-top:10px}
 
-.card{
+button,.contact{background:#25ce69;color:#061009;border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer;text-decoration:none;text-align:center}
 
- background:#142019;
+.card button{width:100%;margin-top:12px}
 
- border:1px solid #244832;
+.section{background:#142019;padding:15px;border-radius:14px;margin-top:20px;border:1px solid #244832}
 
- border-radius:15px;
+.contact{display:block;margin-top:15px}
 
- padding:18px 12px;
-
- text-align:center
-
-}
-
-.card h2{color:#39e879}
-
-.price{color:#b4c8ba}
-
-button{
-
- background:#24c866;color:#061009;
-
- border:0;border-radius:12px;
-
- padding:13px;width:100%;
-
- font-weight:bold;margin-top:12px
-
-}
-
-footer{margin-top:30px;color:#91a398;text-align:center}
+footer{text-align:center;color:#91a398;margin:30px 0}
 
 </style>
 
@@ -82,37 +56,39 @@ footer{margin-top:30px;color:#91a398;text-align:center}
 
 <body>
 
-<h1>RISКOWFIZ</h1>
+<header>
 
-<p class="subtitle">Магазин цифровых товаров</p>
+<div>
 
-<h3>Каталог</h3>
+<h1>RISKOWFIZ</h1>
 
-<div class="grid">
+<div class="muted">Каталог телекоммуникационных услуг</div>
 
- <div class="card">
+</div>
 
-  <h2>📦</h2>
+<div>🟢 ONLINE</div>
 
-  <b>Товар 1</b>
+</header>
 
-  <p class="price">50 ₴</p>
+<h3>🌍 Выберите страну</h3>
 
-  <button onclick="order('Товар 1')">Подробнее</button>
+<input id="search" placeholder="Поиск страны..." oninput="render()">
 
- </div>
+<select id="currency" onchange="render()">
 
- <div class="card">
+<option value="UAH">₴ Гривны</option>
 
-  <h2>🎁</h2>
+<option value="RUB">₽ Рубли</option>
 
-  <b>Товар 2</b>
+<option value="STARS">⭐ Stars</option>
 
-  <p class="price">100 ₴</p>
+</select>
 
-  <button onclick="order('Товар 2')">Подробнее</button>
+<div class="grid" id="countries"></div>
 
- </div>
+<div class="section" id="details">
+
+Выберите страну и нажмите «Подробнее».
 
 </div>
 
@@ -120,20 +96,155 @@ footer{margin-top:30px;color:#91a398;text-align:center}
 
 <script>
 
-const tg=window.Telegram.WebApp;
+const tg=window.Telegram?.WebApp;
 
-tg.ready();
+tg?.ready();
 
-tg.expand();
+tg?.expand();
 
-function order(item){
+const countries=[
 
- tg.showAlert('Вы выбрали: '+item);
+["🇨🇦","+1","Канада",50,95,100],
+
+["🇺🇸","+1","США",50,95,100],
+
+["🇮🇩","+62","Индонезия",60,110,85],
+
+["🇯🇵","+81","Япония",150,280,215],
+
+["🇺🇦","+380","Украина",200,370,285],
+
+["🇰🇿","+7","Казахстан",150,280,215],
+
+["🇺🇿","+998","Узбекистан",90,165,130],
+
+["🇬🇧","+44","Великобритания",90,165,130],
+
+["🇷🇺","+7","Россия",200,370,285],
+
+["🇻🇳","+84","Вьетнам",100,185,145],
+
+["🇮🇳","+91","Индия",80,150,115],
+
+["🇨🇴","+57","Колумбия",60,110,85],
+
+["🇹🇭","+66","Таиланд",90,165,130],
+
+["🇪🇬","+20","Египет",100,185,145],
+
+["🇻🇪","+58","Венесуэла",120,220,170],
+
+["🇧🇷","+55","Бразилия",120,220,170],
+
+["🇰🇪","+254","Кения",100,185,145],
+
+["🇮🇹","+39","Италия",130,240,185],
+
+["🇧🇩","+880","Бангладеш",70,130,100],
+
+["🇲🇽","+52","Мексика",90,200,130],
+
+["🇨🇱","+56","Чили",70,130,100],
+
+["🇵🇱","+48","Польша",100,185,145],
+
+["🇹🇯","+992","Таджикистан",80,150,115],
+
+["🇹🇷","+90","Турция",100,185,145],
+
+["🇱🇻","+371","Латвия",450,800,720],
+
+["🇱🇹","+370","Литва",80,180,115]
+
+];
+
+function getPrice(c){
+
+ const currency=document.getElementById("currency").value;
+
+ if(currency==="UAH")return c[3]+" ₴";
+
+ if(currency==="RUB")return c[4]+" ₽";
+
+ return c[5]+" ⭐";
 
 }
+
+function render(){
+
+ const q=document.getElementById("search").value.toLowerCase();
+
+ const list=countries.filter(c=>
+
+ c[2].toLowerCase().includes(q)||c[1].includes(q)
+
+ );
+
+ document.getElementById("countries").innerHTML=list.map((c,i)=>`
+
+ <div class="card">
+
+ <div class="flag">${c[0]}</div>
+
+ <div class="code">${c[1]}</div>
+
+ <div class="name">${c[2]}</div>
+
+ <div class="price">${getPrice(c)}</div>
+
+ <button onclick="choose(${countries.indexOf(c)})">
+
+ Подробнее
+
+ </button>
+
+ </div>
+
+ `).join("");
+
+}
+
+function choose(index){
+
+ const c=countries[index];
+
+ if(!c)return;
+
+ document.getElementById("details").innerHTML=`
+
+ <h3>${c[0]} ${c[2]}</h3>
+
+ <p>Телефонный код: <b>${c[1]}</b></p>
+
+ <p>Справочный тариф: <b>${getPrice(c)}</b></p>
+
+ <p class="muted">Уточнить стоимость и доступность услуг можно у консультанта.</p>
+
+ <a class="contact" href="https://t.me/riskow097" target="_blank">
+
+ Связаться с консультантом
+
+ </a>
+
+ `;
+
+ document.getElementById("details").scrollIntoView({
+
+ behavior:"smooth",
+
+ block:"start"
+
+ });
+
+}
+
+render();
 
 </script>
 
 </body>
 
 </html>
+
+
+

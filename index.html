@@ -1,0 +1,139 @@
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<title>RiskowFiz</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;padding:20px;
+
+ background:#080d0a;color:white;
+
+ font-family:Arial,sans-serif
+
+}
+
+h1{color:#39e879}
+
+.subtitle{color:#91a398}
+
+.grid{
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:12px;margin-top:22px
+
+}
+
+.card{
+
+ background:#142019;
+
+ border:1px solid #244832;
+
+ border-radius:15px;
+
+ padding:18px 12px;
+
+ text-align:center
+
+}
+
+.card h2{color:#39e879}
+
+.price{color:#b4c8ba}
+
+button{
+
+ background:#24c866;color:#061009;
+
+ border:0;border-radius:12px;
+
+ padding:13px;width:100%;
+
+ font-weight:bold;margin-top:12px
+
+}
+
+footer{margin-top:30px;color:#91a398;text-align:center}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>RISКOWFIZ</h1>
+
+<p class="subtitle">Магазин цифровых товаров</p>
+
+<h3>Каталог</h3>
+
+<div class="grid">
+
+ <div class="card">
+
+  <h2>📦</h2>
+
+  <b>Товар 1</b>
+
+  <p class="price">50 ₴</p>
+
+  <button onclick="order('Товар 1')">Подробнее</button>
+
+ </div>
+
+ <div class="card">
+
+  <h2>🎁</h2>
+
+  <b>Товар 2</b>
+
+  <p class="price">100 ₴</p>
+
+  <button onclick="order('Товар 2')">Подробнее</button>
+
+ </div>
+
+</div>
+
+<footer>RiskowFiz © 2026</footer>
+
+<script>
+
+const tg=window.Telegram.WebApp;
+
+tg.ready();
+
+tg.expand();
+
+function order(item){
+
+ tg.showAlert('Вы выбрали: '+item);
+
+}
+
+</script>
+
+</body>
+
+</html>
